@@ -1,0 +1,26 @@
+# Env files
+.env
+backend/.env
+frontend/.env
+
+# Node
+node_modules/
+frontend/node_modules/
+build/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local backups / exports
+*.pptm
+*.pptx
+backend/data/*.xlsx
+backend/data/*.pptx
+backend/data/*.pptm
+
+# Secrets (if added)
+backend/data/*.key

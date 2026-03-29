@@ -1,0 +1,36 @@
+Project Structure
+
+backend/
+|-- data/
+|   |-- acronis_devices_All_Tenants.xlsx
+|   |-- DEVICES OF ALL.xlsx
+|   |-- activity_log.json
+|   |-- tenants.json
+|   |-- users.json
+|   |-- starred_devices.json
+|   `-- encryption.key
+|-- main.py
+|-- auth.py
+|-- tenant_manager.py
+`-- encryption_utils.py
+
+frontend/
+|-- src/
+|   |-- components/
+|   |   |-- Login.jsx
+|   |   |-- Dashboard.jsx
+|   |   |-- TenantBox.jsx
+|   |   `-- ActivityLog.jsx
+|   |-- services/
+|   |   `-- api.js
+|   |-- App.jsx
+|   `-- index.js
+
+Roles And Permissions
+- Master account: can fetch devices from all tenants; can export and upload the master Excel; can compare current fetch results to the master Excel; can approve devices; can add or delete tenants and users; can see logs; can see all approved devices; can view and write notes per tenant.
+- Admin account: can fetch devices; can approve devices; can add or delete tenants and users; can see approved devices but not logs; can view and write notes per tenant.
+- User account: can only see approved devices fetched by master or admin; can view and write notes per tenant; cannot fetch all devices or modify anything.
+
+Notes
+- backend/data holds the app's local JSON state. Back it up before risky changes.
+- Encryption is not implemented in the app; users can apply their own encryption outside the app if needed.

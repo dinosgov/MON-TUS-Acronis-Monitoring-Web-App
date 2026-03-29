@@ -1,0 +1,17 @@
+[
+  {
+    "name": "ExampleCo",
+    "client_id": "00000000-0000-0000-0000-000000000000",
+    "secret": "example-secret",
+    "datacenter": "https://eu8-cloud.acronis.com",
+    "contacts": [
+      "alerts@example.com"
+    ],
+    "auto_contacts": [
+      "alerts@example.com"
+    ],
+    "monitoring_mode": "automatic",
+    "default_template_offline_id": "tmpl_off_default",
+    "default_template_online_id": "tmpl_on_default"
+  }
+]

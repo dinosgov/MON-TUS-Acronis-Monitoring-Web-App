@@ -1,0 +1,25 @@
+App Restore Notes
+
+Purpose
+- Restore the app state after a failure or a fresh install.
+
+What To Restore
+- backend/data/*.json (users, tenants, approved devices, logs, templates, device state)
+- Any exported Excel files used as the master reference
+- Environment variables from backend/.env
+- If encryption is enabled in your deployment, restore the encryption key from your secrets store
+
+Minimal Restore Steps
+1. Restore the backend/data folder from the latest backup.
+2. Restore backend/.env with the correct secrets and configuration.
+3. Start the backend and confirm the API responds.
+4. Start the frontend and confirm the dashboard loads.
+
+Post-Restore Checks
+- Log in with a known admin user.
+- Verify tenants list loads.
+- Verify approved devices render and status updates work.
+
+Open Items
+- Add the exact backup location, schedule, and retention policy.
+- Add a formal post-restore checklist once the endpoints are finalized.

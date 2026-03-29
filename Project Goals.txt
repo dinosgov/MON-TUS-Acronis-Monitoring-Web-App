@@ -1,0 +1,9 @@
+Project Goals
+- Frontend: React with a modern, modular, clean UI.
+- Backend: Python (Flask or FastAPI). Current implementation uses Flask.
+- Auth: users loaded from users.json with bcrypt-hashed passwords and role-based access.
+- Tenants: loaded from tenants.json.
+- Data persistence: local JSON storage for now.
+- Encryption: not implemented in the app. Users are expected to apply whatever encryption they want for their data outside the app.
+- Server: web interface hosted and always online.
+- Role control: admins can add or delete tenants; users are view-only.

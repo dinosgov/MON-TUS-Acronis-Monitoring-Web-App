@@ -1,0 +1,39 @@
+To-Add Roadmap
+
+Security (must-do)
+- Hash passwords with bcrypt or argon2. Store password_hash only; never store plain text. Update /api/login, /api/add-user, /api/change-password.
+- Enforce roles on the server. Add a small @require_role decorator for admin/master endpoints (tenants, users, approved devices, logs).
+- Rate-limit /api/login and add temporary lockout after repeated failures. Log each failed attempt with IP.
+- Session hardening: use a signed session token (cookie or JWT) instead of trusting username alone. Set HttpOnly, Secure, SameSite=Strict. Add CSRF protection for POSTs if not same-origin.
+- Encrypt tenant secrets at rest (client_id/secret) if you decide to store them. Keep the key in env or a secrets manager, not in git.
+- CORS + HTTPS: keep origins restricted and run behind TLS (reverse proxy or load balancer).
+
+Reliability / Data Layer
+- Migrate JSON to SQLite (step 1) or Postgres (later) for safe concurrent writes and better querying.
+- Add nightly backups and log rotation (or rolling log files).
+
+UX / Quality
+- Search, sort, pagination for devices. Add a "Select all (filtered)" checkbox for bulk approve/remove.
+- Bulk import/export approved devices (CSV/JSON).
+- Notifications: optional email or Slack webhook for offline or recovery events (with quiet hours).
+- Profile drawer: last login, last password change, role, and change-password entry.
+- Logs view: filters by user/tenant/date, export to CSV, mask secrets in messages.
+- Accessibility: keyboard focus, ARIA labels, error summaries near forms.
+
+Ops / Deployment
+- Reverse proxy + single origin: serve React and proxy /api to Flask to avoid CORS issues.
+- Containerize: Docker Compose for frontend, backend, and later DB; add /healthz endpoint if you want health checks.
+- Environment-driven config: API_PORT, API_BASE, encryption key, DB URL (later).
+
+Nice-to-Have (later)
+- 2FA (TOTP) for admin/master.
+- Password reset flow (admin-triggered or email-based).
+- Audit log extras: client IP, user agent, request correlation ID.
+- Theming and i18n.
+- Unit tests for password policy and key endpoints; minimal e2e smoke test.
+
+Extra Safety (optional)
+- Before deleting data, zip the backend/data folder or copy the JSON files for recovery.
+
+Suggested next step
+- Implement server-side role checks and password hashing first; this gives the biggest security gain with minimal UX changes.

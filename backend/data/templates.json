@@ -1,0 +1,16 @@
+[
+  {
+    "id": "3500afeeeddd496cad1ca847c87aa562",
+    "type": "offline",
+    "name": "OFFLINE DEFAULT",
+    "subject": "{TENANT_NAME} | ACRONIS | DEVICES OFFLINE ({COUNT})",
+    "body": "\u039a\u0391\u039b\u0397\u03a3\u03a0\u0395\u03a1\u0391 \u03a3\u0391\u03a3,\n\n\u03a4\u0391 \u03a0\u0391\u03a1\u0391\u039a\u0391\u03a4\u03a9 DEVICES ({COUNT}) \u0395\u0399\u039d\u0391\u0399 OFFLINE :\n\n{DEVICE_LIST}\n\n\u03a0\u0391\u03a1\u0391\u039a\u0391\u039b\u039f\u03a5\u039c\u0395 \u0393\u0399\u0391 \u03a4\u0399\u03a3 \u0395\u039d\u0395\u03a1\u0393\u0395\u0399\u0395\u03a3 \u03a3\u0391\u03a3.\n\n\u0392\u03a1\u0399\u03a3\u039a\u039f\u039c\u0391\u03a3\u03a4\u0395 \u03a3\u03a4\u0397\u039d \u0394\u0399\u0391\u0398\u0395\u03a3\u0397 \u03a3\u0391\u03a3\n\n\u039c\u0395 \u0395\u039a\u03a4\u0399\u039c\u0397\u03a3\u0397,"
+  },
+  {
+    "id": "f7ddaa4c7f914a50bbf575b7a7724c5d",
+    "type": "offline",
+    "name": "offline second ",
+    "subject": "{TENANT_NAME} | ACRONIS | TEST 2",
+    "body": "HI TO : {DEVICE_LIST} EINAI OFFLINE"
+  }
+]

@@ -1,0 +1,11 @@
+Deployment Notes
+
+If the frontend is served from a different origin than the backend and you keep http://localhost:5000 hardcoded, it will fail in production due to wrong host or CORS/mixed-content issues.
+
+Choose one of these approaches before deploying:
+1. Replace all http://localhost:5000 references with your server URL.
+2. Use a centralized API_BASE environment variable (recommended).
+3. Use relative URLs like /api/... and place a reverse proxy (for example Nginx) in front that routes /api to the Flask service. This avoids CORS entirely.
+
+Tip
+- If you use an env var in the React app, keep it consistent (for example, REACT_APP_API_BASE) and document it.
