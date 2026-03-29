@@ -1,0 +1,210 @@
+/* ===========================
+   Header layout
+   =========================== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  position: relative;
+  z-index: 2;
+}
+.left-wrap { display: flex; align-items: center; gap: 12px; }
+.right-wrap { display: flex; align-items: center; gap: 12px; }
+.spacer { flex: 1; }
+
+/* ===========================
+   User pill
+   =========================== */
+.user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: rgba(0,0,0,0.15);
+  color: #fff;
+  font-weight: 600;
+}
+.user-pill .role-badge {
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.18);
+  font-size: 12px;
+}
+
+/* Αν τυχόν υπάρχει absolute από αλλού, ακύρωσέ το μέσα στο header */
+.top-bar .user-pill { position: static !important; }
+
+/* ===========================
+   Buttons in the TOP BAR
+   (strong override για να μη μας επηρεάζει κανένα global .btn)
+   =========================== */
+.top-bar .btn,
+.top-bar button.btn {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all .25s ease;
+  user-select: none;
+
+  /* ακύρωση πιθανών absolute/width/height από global rules */
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+/* Logout (peach) */
+.logout-btn {
+  background: #fec195;
+  color: #181818;
+  border: 3px solid #fec195;
+  box-shadow: 0 0 0 #fec1958c;
+}
+.logout-btn:hover {
+  background: transparent;
+  color: #fec195;
+  box-shadow: 0 0 18px #fec1958c;
+  transform: translateY(-1px);
+}
+
+/* Change Password (outline) */
+.btn--outline {
+  background: transparent;
+  color: #e6f0ff;
+  border: 2px solid rgba(255,255,255,0.4);
+}
+.btn--outline:hover {
+  border-color: #9fd3ff;
+  box-shadow: 0 0 10px rgba(159,211,255,0.35);
+  transform: translateY(-1px);
+}
+
+/* Αν έχεις διακοσμητικά layers στο Logout HTML */
+#container-stars, #glow { pointer-events: none; }
+
+/* ===========================
+   Offline approved pill (CLICKABLE button)
+   =========================== */
+.offline-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(0,0,0,0.12);
+  color: #e6f0ff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.offline-pill-btn:hover {
+  border-color: rgba(255,255,255,0.65);
+  background: rgba(0,0,0,0.18);
+  transform: translateY(-1px);
+}
+.offline-pill-btn .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5757;
+}
+
+/* Αν υπήρχε παλιό floating badge, “σβήστο” */
+.offline-floating { position: static !important; }
+
+/* ===========================
+   Tenant selector
+   =========================== */
+.tenant-dropdown { margin: 10px 16px 0 16px; }
+
+/* ===========================
+   Device table (compact + sticky head)
+   =========================== */
+:root {
+  --row-h: 20px;
+  --thead-h: 20px;
+}
+
+.device-table-container {
+  max-height: 200px;      /* δεν μεγαλώνει η σελίδα */
+  overflow-y: auto;       /* scroll μέσα στο κουτί */
+  margin-top: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: rgba(0,0,0,0.08);
+}
+
+.device-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: inherit;
+}
+.device-table th,
+.device-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  height: var(--row-h);
+  text-align: left;
+}
+.device-table thead th {
+  position: sticky;
+  top: 0;
+  height: var(--thead-h);
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(2px);
+  z-index: 1;
+}
+.device-table tbody tr:nth-child(odd) {
+  background: rgba(255,255,255,0.04);
+}
+
+/* ===========================
+   Action buttons (μεσαία κουμπιά)
+   =========================== */
+.action-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: transparent;
+  color: #e6f0ff;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all .2s;
+}
+.action-btn:hover {
+  border-color: rgba(255,255,255,0.7);
+  transform: translateY(-1px);
+}
+
+/* ===========================
+   Modals πάνω απ’ όλα
+   =========================== */
+.modal-overlay { z-index: 10; }
+.modal { position: relative; z-index: 11; }
+
+
+
+.modal label {
+  display: block;
+  font-weight: 600;
+  margin: 6px 0 4px;
+}
+.modal input[type="text"],
+.modal select,
+.modal textarea {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 8px 10px;
+}

@@ -1,0 +1,327 @@
+/* Global styles */
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom, #87CEFA, #4169E1);
+  margin: 0;
+  padding: 0;
+  color: white;
+  overflow-y: auto;
+}
+
+/* App container */
+.App {
+  text-align: center;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: auto;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Login styles */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+.login-container h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  color: white;
+  text-shadow: 1px 1px 3px black;
+}
+.login-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.login-form input {
+  padding: 10px;
+  margin: 8px 0;
+  width: 250px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+.login-btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #0078d4;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.login-btn:hover { background-color: #005ea2; }
+.error-msg {
+  color: #ffdddd;
+  background: #ff4d4f;
+  padding: 8px 12px;
+  margin-top: 10px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* Utility / spacing */
+.dashboard-container {
+  padding: 1rem;
+  max-width: 1200px;
+  margin: auto;
+  font-size: 0.9rem;
+}
+.tenant-dropdown { margin: 20px 0; }
+
+/* Generic small outline button used σε διάφορα σημεία */
+.glitch-button {
+  margin: 0.2rem;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+.glitch-button:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: #00f5ff;
+}
+
+/* -------- OPTIONAL: Animated fancy button (χρησιμοποίησέ το όπου θες)
+   (ΠΡΟΣΟΧΗ: όχι στο header – για να μη χαλάει το layout)
+----------------------------------------------------------------------- */
+.fancy-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 8rem;
+  height: 2.5rem;
+  background-size: 300% 300%;
+  cursor: pointer;
+  backdrop-filter: blur(1rem);
+  border-radius: 5rem;
+  transition: 0.5s;
+  animation: gradient_301 5s ease infinite;
+  border: double 4px transparent;
+  background-image: linear-gradient(#212121, #212121),
+    linear-gradient(137.48deg, #ffdb3b 10%, #fe53bb 45%, #8f51ea 67%, #0044ff 87%);
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+}
+.fancy-btn strong {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-shadow: 0 0 4px white;
+}
+#container-stars {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transition: 0.5s;
+  backdrop-filter: blur(1rem);
+  border-radius: 5rem;
+}
+.circle {
+  width: 100%;
+  height: 30px;
+  filter: blur(2rem);
+  animation: pulse_3011 4s infinite;
+  z-index: -1;
+}
+.circle:nth-of-type(1) { background: rgba(254, 83, 186, 0.636); }
+.circle:nth-of-type(2) { background: rgba(142, 81, 234, 0.704); }
+
+@keyframes gradient_301 {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes pulse_3011 {
+  0% { transform: scale(0.75); box-shadow: 0 0 0 0 rgba(0,0,0,0.7); }
+  70% { transform: scale(1);    box-shadow: 0 0 0 10px rgba(0,0,0,0); }
+  100%{ transform: scale(0.75); box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+}
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 999;
+}
+.modal {
+  background: #1b1b1b;
+  padding: 20px;
+  border-radius: 10px;
+  width: 300px;
+  color: white;
+  box-shadow: 0 0 10px #00f5ff;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 1rem;
+}
+.modal.logs-modal {
+  position: relative;
+  width: clamp(360px, 80vw, 720px);
+  max-height: 80vh;
+  overflow-y: auto;
+  padding-top: 2rem;
+}
+.modal input, .modal select {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+}
+.modal .glitch-button { margin: 5px; }
+.modal-message {
+  margin-top: 10px; text-align: center;
+  font-size: 14px; font-weight: bold; color: #00ffcc;
+}
+.modal-close {
+  position: absolute; top: 8px; right: 8px;
+  font-size: 22px; line-height: 1;
+  padding: 4px 10px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(0,0,0,0.6); color: #fff;
+  cursor: pointer; z-index: 2;
+}
+.modal-close:hover { filter: brightness(1.2); }
+.modal-close:focus-visible { outline: 2px solid #00f5ff; outline-offset: 2px; }
+
+/* Loader / overlay */
+.loading-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(6px);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000;
+}
+.loader-centered { transform: scale(0.8); max-width: 300px; }
+
+/* Textarea defaults */
+textarea {
+  max-width: 80%;
+  width: 600px;
+  height: 100px;
+  resize: vertical;
+  font-size: 14px;
+  padding: 10px;
+  border-radius: 5px;
+  color: black;
+}
+
+
+/* === EVA Loader (Uiverse.io by Subaashbala) === */
+.modelViewPort {
+  perspective: 1000px;
+  width: 25rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+  overflow: hidden;
+}
+
+.eva {
+  --EVA-ROTATION-DURATION: 4s;
+  transform-style: preserve-3d;
+  animation: rotateRight var(--EVA-ROTATION-DURATION) linear infinite alternate;
+}
+
+.head {
+  position: relative;
+  width: 6rem;
+  height: 4rem;
+  border-radius: 48% 53% 45% 55% / 79% 79% 20% 22%;
+  background: linear-gradient(to right, white 45%, gray);
+}
+
+.eyeChamber {
+  width: 4.5rem;
+  height: 2.75rem;
+  position: relative;
+  left: 50%;
+  top: 55%;
+  border-radius: 45% 53% 45% 48% / 62% 59% 35% 34%;
+  background-color: #0c203c;
+  box-shadow: 0px 0px 2px 2px white, inset 0px 0px 0px 2px black;
+  transform: translate(-50%, -50%);
+  animation: moveRight var(--EVA-ROTATION-DURATION) linear infinite alternate;
+}
+
+.eye { width: 1.2rem; height: 1.5rem; position: absolute; border-radius: 50%; }
+.eye:first-child {
+  left: 12px; top: 50%;
+  background: repeating-linear-gradient(65deg, #9bdaeb 0px, #9bdaeb 1px, white 2px);
+  box-shadow: inset 0px 0px 5px #04b8d5, 0px 0px 15px 1px #0bdaeb;
+  transform: translate(0, -50%) rotate(-65deg);
+}
+.eye:nth-child(2) {
+  right: 12px; top: 50%;
+  background: repeating-linear-gradient(-65deg, #9bdaeb 0px, #9bdaeb 1px, white 2px);
+  box-shadow: inset 0px 0px 5px #04b8d5, 0px 0px 15px 1px #0bdaeb;
+  transform: translate(0, -50%) rotate(65deg);
+}
+
+.body {
+  width: 6rem; height: 8rem; position: relative; margin-block-start: 0.25rem;
+  border-radius: 47% 53% 45% 55% / 12% 9% 90% 88%;
+  background: linear-gradient(to right, white 35%, gray);
+}
+
+.hand {
+  position: absolute; left: -1.5rem; top: 0.75rem; width: 2rem; height: 5.5rem;
+  border-radius: 40%;
+  background: linear-gradient(to left, white 15%, gray);
+  box-shadow: 5px 0px 5px rgba(0, 0, 0, 0.25);
+  transform: rotateY(55deg) rotateZ(10deg);
+}
+.hand:first-child { animation: compensateRotation var(--EVA-ROTATION-DURATION) linear infinite alternate; }
+.hand:nth-child(2) {
+  left: 92%;
+  background: linear-gradient(to right, white 15%, gray);
+  transform: rotateY(55deg) rotateZ(-10deg);
+  animation: compensateRotationRight var(--EVA-ROTATION-DURATION) linear infinite alternate;
+}
+
+.scannerThing {
+  width: 0; height: 0; position: absolute; left: 60%; top: 10%;
+  border-top: 180px solid #9bdaeb;
+  border-left: 250px solid transparent; border-right: 250px solid transparent;
+  transform-origin: top left;
+  mask: linear-gradient(to right, white, transparent 35%);
+  animation: glow 2s cubic-bezier(0.86, 0, 0.07, 1) infinite;
+}
+.scannerOrigin {
+  position: absolute; width: 8px; aspect-ratio: 1; border-radius: 50%;
+  left: 60%; top: 10%; background: #9bdaeb;
+  box-shadow: inset 0px 0px 5px rgba(0, 0, 0, 0.5);
+  animation: moveRight var(--EVA-ROTATION-DURATION) linear infinite;
+}
+
+@keyframes rotateRight { from { transform: rotateY(0deg); } to { transform: rotateY(25deg); } }
+@keyframes moveRight { from { transform: translate(-50%, -50%); } to { transform: translate(-40%, -50%); } }
+@keyframes compensateRotation { from { transform: rotateY(55deg) rotateZ(10deg); } to { transform: rotatey(30deg) rotateZ(10deg); } }
+@keyframes compensateRotationRight { from { transform: rotateY(55deg) rotateZ(-10deg); } to { transform: rotateY(70deg) rotateZ(-10deg); } }
+@keyframes glow {
+  from { opacity: 0; }
+  20% { opacity: 1; }
+  45% { transform: rotate(-25deg); }
+  75% { transform: rotate(5deg); }
+  100% { opacity: 0; }
+}

@@ -1,0 +1,7 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #3862b0; /* Sky blue background */
+  color: white;
+}
